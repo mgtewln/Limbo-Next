@@ -3,7 +3,7 @@
 ## What About This
 
 This is depend on Limbo Source
-（https://github.com/limboemu/limbo.git）
+https://github.com/limboemu/limbo.git
 To Develop App
 
 ## Feature
