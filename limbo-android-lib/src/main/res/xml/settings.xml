@@ -1,0 +1,249 @@
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <androidx.preference.PreferenceCategory android:title="Screen">
+        <com.linnext.idea.kt.preference.M3ExposedPreference
+            android:defaultValue="0"
+            android:entries="@array/orientationLabels"
+            android:entryValues="@array/orientationValues"
+            android:key="orientationPref"
+            android:summary="@string/orientation"
+            android:title="@string/orientation" />
+
+        <com.linnext.idea.kt.preference.M3ExposedPreference
+            android:defaultValue="40"
+            android:entries="@array/edgeSwipeLabels"
+            android:entryValues="@array/edgeSwipeValues"
+            android:key="edgeSwipeSize"
+            android:summary="Edge swipe trigger width"
+            android:title="Edge gestures" />
+
+
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="true"
+            android:key="ShowFullscreen"
+            android:summary="Show Fullscreen"
+            android:title="Fullscreen" />
+
+
+
+        <com.linnext.idea.kt.preference.M3ExposedPreference
+            android:defaultValue="100"
+            android:entries="@array/keyPressDelayLabels"
+            android:entryValues="@array/keyPressDelayValues"
+            android:key="keyPressDelay"
+            android:summary="@string/keyPressDelaySummary"
+            android:title="@string/keyPressDelay" />
+
+        <com.linnext.idea.kt.preference.M3ExposedPreference
+            android:defaultValue="100"
+            android:entries="@array/mouseButtonDelayLabels"
+            android:entryValues="@array/mouseButtonDelayValues"
+            android:key="mousePressDelay"
+            android:summary="@string/mouseButtonDelaySummary"
+            android:title="@string/mouseButtonDelay" />
+
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="Display">
+        <androidx.preference.Preference
+            android:key="colorMode"
+            android:summary="@string/ColorModeSummary"
+            android:title="@string/ColorMode" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="true"
+            android:key="eglRenderer"
+            android:summary="GPU composition (GLES2), full-frame texture upload. Disable to use the CPU blit path."
+            android:title="EGL renderer" />
+        <com.linnext.idea.kt.preference.M3ExposedPreference
+            android:defaultValue="60"
+            android:entries="@array/vgaHzLabels"
+            android:entryValues="@array/vgaHzValues"
+            android:key="vgaHz"
+            android:summary="Maximum VGA scanout rate. Lower uses less CPU; 60 is smoother."
+            android:title="VGA refresh rate" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="false"
+            android:key="vga2dOnly"
+            android:summary="vmvga: advertise legacy 2D caps only (no 3D/GMR/screen objects). Needed when the WDDM driver black-screens with 3D unavailable. Hardware cursor stays on."
+            android:title="2D only (vmvga)" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="true"
+            android:key="ldarFolding"
+            android:summary="Fold x86 load-order barriers into LDAR (acquire loads). Faster on some SoCs, slower on others; affects the next VM start."
+            android:title="LDAR barrier folding (experimental)" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="Advanced">
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="false"
+            android:key="HighPrio"
+            android:summary="@string/RunVMThreadHighPriority"
+            android:title="@string/HighPriority" />
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory android:title="@string/Updates">
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="true"
+            android:key="AutoUpdate"
+            android:summary="@string/AutoUpdateSummary"
+            android:title="@string/AutoUpdate" />
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory android:title="Debug">
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="false"
+            android:key="tcgPerf"
+            android:summary="Log TCG statistics every few seconds: exec/s, exits, tlb_fill, dead TB bytes, victim TLB hit rate. Adds measurable overhead (tens of ms per second), use for diagnosis only."
+            android:title="Debug log: TCG statistics" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="false"
+            android:key="syscallOffload"
+            android:summary="Experimental: run NtQueryPerformanceCounter in the host and return straight to user mode, skipping the guest kernel entry/exit. Only for 32-bit Windows guests; turn off if the guest misbehaves."
+            android:title="Offload syscalls (experimental)" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="false"
+            android:key="tbProfiler"
+            android:summary="Count TB executions and average chain length (tbexec / chain in the PERF line). Used to size trace-JIT work; adds one helper call per TB, so keep it off for daily use."
+            android:title="Debug log: TB trace profiler" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="false"
+            android:key="jitBackend"
+            android:summary="M2 backend JIT: translate each TB from TCG's temp model into LLVM IR (compile only for now, execution stays TCG). Logs [jitbe] coverage stats. Adds a few seconds to the first seconds of VM boot while the first 200 TBs compile."
+            android:title="Limbo JIT backend (M2, compile only)" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="true"
+            android:key="stiChain"
+            android:summary="Keep executing after STI when no interrupt is pending instead of returning to the main loop. Turn off if interrupt delivery looks delayed."
+            android:title="STI conditional chaining" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="false"
+            android:key="use32BitTarget"
+            android:summary="Run libqemu-system-i386 instead of the x86_64 build. For 32-bit Windows guests this removes the 32-bit masking/zero-extension overhead (measured as ~15% of all TCG ops). 64-bit guests will not boot with this on. Takes effect on the next VM start."
+            android:title="32-bit x86 target (no masking)" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="false"
+            android:key="dasmDump"
+            android:summary="Log the x86 -> ARM64 translation (QEMU -d in_asm,out_asm) for the address range below. Produces megabytes of log; use only to inspect generated code."
+            android:title="Dump x86/ARM64 disassembly" />
+        <androidx.preference.EditTextPreference
+            android:defaultValue="0x400000..0x800000"
+            android:key="dasmFilter"
+            android:summary="Guest address range for the dump: start..end (e.g. 0x400000..0x800000) or start+size (e.g. 0x72d92000+0x1000)"
+            android:title="Disassembly filter" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="QMP">
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="true"
+            android:key="enableQMP"
+            android:summary="@string/EnableQMPServerSummary"
+            android:title="@string/EnableQMPServer" />
+
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="false"
+            android:dependency="enableQMP"
+            android:key="enableExternalQMP"
+            android:summary="@string/AllowExternalQMPConnectionsSummary"
+            android:title="@string/AllowExternalQMPConnections" />
+
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="Files">
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:defaultValue="false"
+            android:key="useBuiltInFileManager"
+            android:summary="Use Limbo\'s own file browser instead of the system picker. Enable it when your ROM replaces DocumentsUI and files picked from it cannot be opened."
+            android:title="Built-in file manager" />
+    </androidx.preference.PreferenceCategory>
+
+    <androidx.preference.PreferenceCategory android:title="Disk">
+        <com.linnext.idea.kt.preference.M3ExposedPreference
+            android:defaultValue="@string/Default"
+            android:entries="@array/diskCacheLabels"
+            android:entryValues="@array/diskCacheValues"
+            android:key="diskCachePref"
+            android:summary="@string/diskCacheSummary"
+            android:title="@string/diskCache" />
+    </androidx.preference.PreferenceCategory>
+
+
+    <androidx.preference.PreferenceCategory android:title="CPU">
+        <com.linnext.idea.kt.preference.M3ExposedPreference
+            android:defaultValue="0"
+            android:entries="@array/hcpuLabels"
+            android:entryValues="@array/hcpuValues"
+            android:key="hcpu"
+            android:summary="vCPUs exposed to the guest. Auto = host big-core count."
+            android:title="HCPU (guest CPUs)" />
+    </androidx.preference.PreferenceCategory>
+
+
+    <androidx.preference.PreferenceCategory android:title="Debug logging">
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_rglog"
+            android:title="Region fusion logs (rglog)"
+            android:summary="Logs [jitrg]/[jitcall] fusion and chain details"
+            android:defaultValue="false" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_kickstat"
+            android:title="Kick source stats (kickstat)"
+            android:summary="Logs [jitkick] top qemu_cpu_kick callers"
+            android:defaultValue="false" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_atomstat"
+            android:title="Atomic step stats (atomstat)"
+            android:summary="Logs [jitatom]/[jitstw] atomic MMIO and step reasons"
+            android:defaultValue="false" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_audiodbg"
+            android:title="Audio backend logs (audiodbg)"
+            android:summary="Logs [aaudio] stream state, buffer, xrun counters"
+            android:defaultValue="false" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_exithist"
+            android:title="cpu_exec exit histogram (exithist)"
+            android:summary="Logs [jitexit] return-reason counts"
+            android:defaultValue="false" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_exitsrc"
+            android:title="cpu_exit call sites (exitsrc)"
+            android:summary="Logs [jitsrc] top callers of cpu_exit()"
+            android:defaultValue="false" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_irqhist"
+            android:title="Pending interrupt bits (irqhist)"
+            android:summary="Logs [jitirq] interrupt_request bit counts"
+            android:defaultValue="false" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_jitlog"
+            android:title="JIT statistics (jitlog)"
+            android:summary="Logs the [jitbe] counter line"
+            android:defaultValue="false" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_tcgdump"
+            android:title="TCG TB dump (tcgdump)"
+            android:summary="Walks every TB (slow, can stall the main loop)"
+            android:defaultValue="false" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_bqlstat"
+            android:title="BQL wait statistics (bqlstat)"
+            android:summary="Logs [jitbql] lock wait time and top call sites"
+            android:defaultValue="false" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_pctrace"
+            android:title="Guest PC trace (pctrace)"
+            android:summary="Logs executed guest PCs to the runtime log"
+            android:defaultValue="false" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_lasttb"
+            android:title="Last TB ring buffer (lasttb=512)"
+            android:summary="Keeps the last 512 guest PCs in /sdcard/limbo/lasttb.txt"
+            android:defaultValue="false" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_dumpcode"
+            android:title="Dump bytes at stuck PC (0xbce)"
+            android:summary="Dumps 64 instruction bytes on the first kernel hit"
+            android:defaultValue="false" />
+        <com.linnext.idea.kt.preference.MaterialSwitchPreference
+            android:key="dbg_callret"
+            android:title="JIT precise retaddr (callret)"
+            android:summary="TCG-compatible retaddr for helper calls (default on)"
+            android:defaultValue="true" />
+    </androidx.preference.PreferenceCategory>
+</androidx.preference.PreferenceScreen>

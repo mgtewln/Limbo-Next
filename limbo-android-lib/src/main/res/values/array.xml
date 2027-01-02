@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string-array name="keyPressDelayLabels">
+        <item>20 ms</item>
+        <item>30 ms</item>
+        <item>40 ms</item>
+        <item>50 ms</item>
+        <item>60 ms</item>
+        <item>70 ms</item>
+        <item>80 ms</item>
+        <item>90 ms</item>
+        <item>100 ms</item>
+    </string-array>
+    <string-array name="keyPressDelayValues">
+        <item>20</item>
+        <item>30</item>
+        <item>40</item>
+        <item>50</item>
+        <item>60</item>
+        <item>70</item>
+        <item>80</item>
+        <item>90</item>
+        <item>100</item>
+    </string-array>
+
+    <string-array name="mouseButtonDelayLabels">
+        <item>20 ms</item>
+        <item>30 ms</item>
+        <item>40 ms</item>
+        <item>50 ms</item>
+        <item>60 ms</item>
+        <item>70 ms</item>
+        <item>80 ms</item>
+        <item>90 ms</item>
+        <item>100 ms</item>
+    </string-array>
+    <string-array name="mouseButtonDelayValues">
+        <item>20</item>
+        <item>30</item>
+        <item>40</item>
+        <item>50</item>
+        <item>60</item>
+        <item>70</item>
+        <item>80</item>
+        <item>90</item>
+        <item>100</item>
+    </string-array>
+
+    <string-array name="orientationLabels">
+        <item>@string/Auto</item>
+        <item>@string/Landscape</item>
+        <item>@string/LandscapeReverse</item>
+        <item>@string/Portrait</item>
+        <item>@string/PortraitReverse</item>
+    </string-array>
+    <string-array name="orientationValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+
+    <string-array name="diskCacheLabels">
+        <item>default</item>
+        <item>none</item>
+        <item>writethrough</item>
+        <item>writeback</item>
+        <item>directsync</item>
+        <item>unsafe</item>
+    </string-array>
+    <string-array name="diskCacheValues">
+        <item>default</item>
+        <item>none</item>
+        <item>writethrough</item>
+        <item>writeback</item>
+        <item>directsync</item>
+        <item>unsafe</item>
+    </string-array>
+    <string-array name="edgeSwipeLabels">
+        <item>16 dp</item>
+        <item>24 dp</item>
+        <item>32 dp</item>
+        <item>40 dp</item>
+        <item>48 dp</item>
+        <item>64 dp</item>
+        <item>80 dp</item>
+    </string-array>
+    <string-array name="edgeSwipeValues">
+        <item>16</item>
+        <item>24</item>
+        <item>32</item>
+        <item>40</item>
+        <item>48</item>
+        <item>64</item>
+        <item>80</item>
+    </string-array>
+
+    <string-array name="vgaHzLabels">
+        <item>60 Hz</item>
+        <item>90 Hz</item>
+        <item>120 Hz</item>
+        <item>144 Hz</item>
+    </string-array>
+    <string-array name="vgaHzValues">
+        <item>60</item>
+        <item>90</item>
+        <item>120</item>
+        <item>144</item>
+    </string-array>
+
+    <string-array name="hcpuLabels">
+        <item>Auto (big cores)</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+    </string-array>
+
+    <string-array name="hcpuValues">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+    </string-array>
+
+</resources>

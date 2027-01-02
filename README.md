@@ -1,5 +1,17 @@
 # Limbo Next
 
+> **Fork notice**
+>
+> Limbo-Next is a fork of the original **Limbo Emulator** by **Max** (the original
+> Limbo author). Upstream project: https://github.com/limboemu/limbo
+>
+> Fork maintained by: https://github.com/mgtewln
+>
+> This repository contains the **Android app source code only**. Native C/JNI
+> sources (`src/main/jni`), QEMU patches, `jniLibs/`, `.so`/`.a` binaries, and
+> firmware/disk-image assets are intentionally not included. The native components
+> remain in the upstream Limbo project.
+
 ## What About This
 
 This is depend on Limbo Source

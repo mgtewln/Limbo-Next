@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Machine configuration page: fixed Material toolbar + hero on top, the config
+  cards live in a draggable bottom sheet (BottomSheetBehavior).
+
+  Z-order guarantee (bottom -> top):
+    1. config_sheet     elevation 0dp  (the sheet's own Material shape shadow
+                                       is drawn by BottomSheetBehavior)
+    2. config_hero      elevation 2dp  (hero may fly in / move, but stays below
+                                       the toolbar)
+    3. control_scrim    elevation 3dp
+    4. control_cluster  elevation 5dp  (set in LimboActivity.setupConfigSheet;
+                                        include tags cannot set elevation)
+    5. toolbar          elevation 8dp  AND declared last, so it is on top both
+                                       with RenderNode Z ordering and with plain
+                                       child drawing order.
+
+  Geometry: the sheet height and the hero <-> sheet follow distance are set in
+  LimboActivity.layoutConfigSheet() from CONFIG_SHEET_HEIGHT_FRACTION,
+  CONFIG_HERO_SHEET_SHIFT_DP and CONFIG_SHEET_HERO_GAP_DP.
+-->
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/config_drawer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/config_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false">
+
+        <!-- Fixed hero under the toolbar.  It is a sibling of the sheet and is
+             nudged down when the sheet is collapsed (see onSlide callback). -->
+        <LinearLayout
+            android:id="@+id/config_hero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="?attr/actionBarSize"
+            android:clipChildren="false"
+            android:elevation="2dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/config_hero_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/config_card_horizontal_margin"
+                android:layout_marginEnd="@dimen/config_card_horizontal_margin"
+                android:clipChildren="false"
+                android:orientation="vertical"
+                android:paddingTop="8dp"
+                android:paddingBottom="12dp">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/config_hero_icon"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/vm_hero_height"
+                    app:cardBackgroundColor="@color/vm_icon_rect"
+                    app:cardCornerRadius="@dimen/vm_hero_corner_radius"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
+
+                    <!-- Last VM frame (screenshot) shown behind the play key.
+                         Visible only after the machine has run at least once;
+                         the play key stays on top and centred. -->
+                    <ImageView
+                        android:id="@+id/config_hero_frame"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@null"
+                        android:scaleType="centerCrop"
+                        android:visibility="gone" />
+
+                    <ImageView
+                        android:id="@+id/config_hero_play"
+                        android:layout_width="@dimen/vm_hero_play_icon_size"
+                        android:layout_height="@dimen/vm_hero_play_icon_size"
+                        android:layout_gravity="center"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="Run"
+                        android:focusable="true"
+                        android:src="@drawable/ic_play_triangle" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Capsule row: one translucent rounded box, content sized to
+                     the text, left edge aligned with the rectangle above.
+                     clipChildren=false: the hero name and the status icon
+                     start at the list row's on-screen rect (see
+                     LimboActivity.startHeroEntrance()) and have to be drawn
+                     while they are still outside this capsule. -->
+                <LinearLayout
+                    android:id="@+id/config_hero_chip"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="start"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/status_chip_bg"
+                    android:clipChildren="false">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clipChildren="false"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:text="VmName"
+                            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="18dp"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginEnd="2dp"
+                            android:background="?attr/colorOutline" />
+
+                        <TextView
+                            android:id="@+id/config_hero_name"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:maxWidth="140dp"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                            android:textColor="?attr/colorOnSurface" />
+
+                        <View
+                            android:layout_width="1dp"
+                            android:layout_height="18dp"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginEnd="2dp"
+                            android:background="?attr/colorOutline" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="12dp"
+                            android:text="status"
+                            android:textAppearance="@style/TextAppearance.Material3.LabelMedium"
+                            android:textColor="?attr/colorOnSurfaceVariant" />
+
+                        <ImageView
+                            android:id="@+id/statusVal"
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:layout_marginStart="2dp"
+                            android:layout_marginEnd="10dp"
+                            android:contentDescription="@string/app_name"
+                            android:src="@drawable/off"
+                            android:tint="?attr/colorOnSurface" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Draggable bottom sheet: collapsed = drag handle only, expanded =
+             ~half of the content height (capped just below the hero). -->
+        <LinearLayout
+            android:id="@+id/config_sheet"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="?attr/colorSurface"
+            android:orientation="vertical"
+            app:backgroundTint="?attr/colorSurface"
+            app:behavior_fitToContents="false"
+            app:behavior_hideable="false"
+            app:behavior_peekHeight="64dp"
+            app:layout_behavior="@string/bottom_sheet_behavior"
+            app:paddingBottomSystemWindowInsets="false"
+            app:paddingTopSystemWindowInsets="false">
+
+            <!-- Drag handle / title strip: visible when the sheet is collapsed,
+                 click toggles collapsed <-> expanded. -->
+            <LinearLayout
+                android:id="@+id/config_sheet_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp">
+
+                <View
+                    android:layout_width="36dp"
+                    android:layout_height="4dp"
+                    android:background="@drawable/status_chip_bg" />
+            </LinearLayout>
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/scroll_view"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipToPadding="false"
+                android:fadeScrollbars="false">
+
+                <LinearLayout
+                    android:id="@+id/sections_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="96dp">
+
+                    <include layout="@layout/userinterface_layout" />
+                    <include layout="@layout/arch_layout" />
+                    <include layout="@layout/board_layout" />
+                    <include layout="@layout/accel_layout" />
+                    <include layout="@layout/boot_layout" />
+                    <include layout="@layout/removable_storage_layout" />
+                    <include layout="@layout/network_layout" />
+                    <include layout="@layout/storage_layout" />
+                    <include layout="@layout/graphics_layout" />
+                    <include layout="@layout/audio_layout" />
+                    <include layout="@layout/advanced_layout" />
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </LinearLayout>
+
+        <com.linnext.idea.kt.ui.RadialScrimView
+            android:id="@+id/control_scrim"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:elevation="3dp"
+            android:visibility="gone" />
+
+        <include
+            layout="@layout/control_fab"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end" />
+
+        <!-- Declared last + highest elevation: the toolbar must never be drawn
+             under the hero or the sheet. -->
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="?attr/colorSurface"
+            android:elevation="8dp"
+            app:titleTextColor="?attr/colorOnSurface" />
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/config_nav"
+        android:layout_width="300dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:fitsSystemWindows="true"
+        app:headerLayout="@layout/nav_header"
+        app:menu="@menu/config_drawer" />
+</androidx.drawerlayout.widget.DrawerLayout>

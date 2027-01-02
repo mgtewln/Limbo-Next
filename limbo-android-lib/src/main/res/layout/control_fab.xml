@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Floating machine controls: one FAB that expands into run/pause/stop/restart. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/control_cluster"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:gravity="end"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:id="@+id/control_actions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clipChildren="false"
+        android:gravity="end"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/startvm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:contentDescription="Run"
+            android:src="@drawable/play"
+            app:backgroundTint="?attr/colorPrimaryContainer"
+            app:elevation="2dp"
+            app:fabSize="mini"
+            app:tint="?attr/colorOnPrimaryContainer" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/pausevm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:contentDescription="Pause"
+            android:src="@drawable/pause"
+            app:backgroundTint="?attr/colorPrimaryContainer"
+            app:elevation="2dp"
+            app:fabSize="mini"
+            app:tint="?attr/colorOnPrimaryContainer" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/stopvm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:contentDescription="Stop"
+            android:src="@drawable/stop"
+            app:backgroundTint="?attr/colorPrimaryContainer"
+            app:elevation="2dp"
+            app:fabSize="mini"
+            app:tint="?attr/colorOnPrimaryContainer" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/restartvm"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:contentDescription="Restart"
+            android:src="@drawable/reset"
+            app:backgroundTint="?attr/colorPrimaryContainer"
+            app:elevation="2dp"
+            app:fabSize="mini"
+            app:tint="?attr/colorOnPrimaryContainer" />
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/control_fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="Machine controls"
+        android:src="@drawable/ic_expand_more"
+        app:backgroundTint="?attr/colorPrimary"
+        app:elevation="6dp"
+        app:tint="?attr/colorOnPrimary" />
+
+</LinearLayout>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="none">
+        <item
+            android:id="@+id/nav_home_settings"
+            android:icon="@drawable/settings"
+            android:title="@string/Settings" />
+        <item
+            android:id="@+id/nav_home_new_vm"
+            android:icon="@drawable/machinetype"
+            android:title="@string/NewVirtualMachine" />
+        <item
+            android:id="@+id/nav_home_changelog"
+            android:icon="@android:drawable/ic_menu_help"
+            android:title="@string/Changelog" />
+        <item
+            android:id="@+id/nav_home_viewlog"
+            android:icon="@android:drawable/ic_menu_view"
+            android:title="@string/ViewLog" />
+        <item
+            android:id="@+id/nav_home_bios"
+            android:icon="@drawable/install"
+            android:title="@string/BIOSConfiguration" />
+        <item
+            android:id="@+id/nav_home_import"
+            android:icon="@drawable/importvms"
+            android:title="@string/ImportMachines" />
+        <item
+            android:id="@+id/nav_home_license"
+            android:icon="@android:drawable/ic_menu_help"
+            android:title="@string/License" />
+        <item
+            android:id="@+id/nav_home_help"
+            android:icon="@drawable/help"
+            android:title="@string/help" />
+        <item
+            android:id="@+id/nav_home_exit"
+            android:icon="@drawable/exit"
+            android:title="@string/Exit" />
+    </group>
+</menu>

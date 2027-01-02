@@ -1,0 +1,6 @@
+cortex-a53
+cortex-a57
+cortex-a72
+cortex-a76
+neoverse-n1
+max

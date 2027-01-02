@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Material 3 predictive-back "exit" animation.
+
+  Played on the page that is being closed: it shrinks to 88% and fades out,
+  with a subtle downward drift.
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/fast_out_slow_in"
+    android:shareInterpolator="true">
+
+    <scale
+        android:duration="220"
+        android:fromXScale="1.0"
+        android:fromYScale="1.0"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:toXScale="0.88"
+        android:toYScale="0.88" />
+
+    <alpha
+        android:duration="220"
+        android:fromAlpha="1.0"
+        android:toAlpha="0.0" />
+
+    <translate
+        android:duration="220"
+        android:fromYDelta="0"
+        android:toYDelta="2%" />
+
+</set>

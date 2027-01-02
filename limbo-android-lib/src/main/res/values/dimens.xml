@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Corner radius of the M3 exposed dropdown / text field box.
+         M3 default is 4dp (extra small); 12dp reads as clearly rounded and
+         stays consistent with the 16dp settings cards. -->
+    <dimen name="m3_dropdown_corner_radius">12dp</dimen>
+
+    <!-- Machine list icon / config-page hero (horizontal rounded rectangle with
+         a centred play triangle). The row icon and the hero are the shared
+         elements of the list -> config transition. -->
+    <dimen name="vm_icon_width">64dp</dimen>
+    <dimen name="vm_icon_height">40dp</dimen>
+    <dimen name="vm_icon_corner_radius">10dp</dimen>
+    <dimen name="vm_play_icon_size">16dp</dimen>
+    <dimen name="vm_hero_horizontal_margin">12dp</dimen>
+    <dimen name="vm_hero_height">160dp</dimen>
+    <dimen name="vm_hero_corner_radius">20dp</dimen>
+    <dimen name="vm_hero_play_icon_size">40dp</dimen>
+
+    <!-- Config page: the settings cards are narrower than the old full-width
+         sections and use a larger corner radius. -->
+    <dimen name="config_card_horizontal_margin">22dp</dimen>
+    <dimen name="config_card_vertical_margin">5dp</dimen>
+    <dimen name="config_card_corner_radius">20dp</dimen>
+    <dimen name="config_card_stroke_width">1dp</dimen>
+    <dimen name="config_card_padding">14dp</dimen>
+
+    <!-- Settings page: large title that collapses into the toolbar. -->
+    <dimen name="settings_toolbar_height">56dp</dimen>
+    <dimen name="settings_header_extra">72dp</dimen>
+    <dimen name="settings_header_expanded_height">128dp</dimen>
+</resources>

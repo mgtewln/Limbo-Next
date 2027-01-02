@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+    </style>
+
+    <!-- Material 3 theme used by the Settings screen. -->
+    <style name="Theme.Limbo.Settings" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- M3 color roles (light scheme derived from the app's indigo brand). -->
+        <item name="colorPrimary">@color/m3_primary</item>
+        <item name="colorOnPrimary">@color/m3_on_primary</item>
+        <item name="colorPrimaryContainer">@color/m3_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/m3_on_primary_container</item>
+        <item name="colorSecondary">@color/m3_secondary</item>
+        <item name="colorOnSecondary">@color/m3_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/m3_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/m3_on_secondary_container</item>
+        <item name="colorTertiary">@color/m3_tertiary</item>
+        <item name="colorOnTertiary">@color/m3_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/m3_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/m3_on_tertiary_container</item>
+        <item name="colorError">@color/m3_error</item>
+        <item name="colorOnError">@color/m3_on_error</item>
+        <item name="colorErrorContainer">@color/m3_error_container</item>
+        <item name="colorOnErrorContainer">@color/m3_on_error_container</item>
+        <item name="colorSurface">@color/m3_surface</item>
+        <item name="colorOnSurface">@color/m3_on_surface</item>
+        <item name="colorSurfaceVariant">@color/m3_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
+        <item name="colorOutline">@color/m3_outline</item>
+        <item name="colorOutlineVariant">@color/m3_outline_variant</item>
+        <item name="colorSurfaceInverse">@color/m3_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/m3_inverse_on_surface</item>
+        <item name="colorPrimaryInverse">@color/m3_inverse_primary</item>
+
+        <item name="android:colorBackground">@color/m3_surface</item>
+        <item name="android:windowBackground">@color/m3_surface</item>
+        <!-- Blend the system bars with the app surface. Icon contrast comes
+             from the DayNight parent so it follows the selected color mode. -->
+        <item name="android:statusBarColor">@color/m3_surface</item>
+        <item name="android:navigationBarColor">@color/m3_surface</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+
+        <item name="preferenceTheme">@style/ThemeOverlay.Limbo.Preference</item>
+    </style>
+
+
+    <!-- Material 3 dialog theme. Applied by M3Dialogs to dialogs hosted by
+         activities that still use an AppCompat theme. -->
+    <style name="Theme.Limbo.Dialog.M3" parent="Theme.Material3.DayNight.Dialog.Alert">
+        <item name="colorPrimary">@color/m3_primary</item>
+        <item name="colorOnPrimary">@color/m3_on_primary</item>
+        <item name="colorPrimaryContainer">@color/m3_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/m3_on_primary_container</item>
+        <item name="colorSecondary">@color/m3_secondary</item>
+        <item name="colorOnSecondary">@color/m3_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/m3_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/m3_on_secondary_container</item>
+        <item name="colorTertiary">@color/m3_tertiary</item>
+        <item name="colorOnTertiary">@color/m3_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/m3_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/m3_on_tertiary_container</item>
+        <item name="colorError">@color/m3_error</item>
+        <item name="colorOnError">@color/m3_on_error</item>
+        <item name="colorErrorContainer">@color/m3_error_container</item>
+        <item name="colorOnErrorContainer">@color/m3_on_error_container</item>
+        <item name="colorSurface">@color/m3_surface</item>
+        <item name="colorOnSurface">@color/m3_on_surface</item>
+        <item name="colorSurfaceVariant">@color/m3_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/m3_on_surface_variant</item>
+        <item name="colorOutline">@color/m3_outline</item>
+        <item name="colorOutlineVariant">@color/m3_outline_variant</item>
+        <item name="android:colorBackground">@color/m3_surface</item>
+    </style>
+
+    <!-- Material 3 themes for the machine list and the machine configuration screen.
+         Activity transitions are enabled for the shared-element movement of the
+         machine icon/name from the list into the config hero; the per-element
+         curve is set in LimboActivity (ChangeBounds + FastOutSlowIn). -->
+    <style name="Theme.Limbo.Home" parent="Theme.Limbo.Settings" />
+    <style name="Theme.Limbo.Config" parent="Theme.Limbo.Settings" />
+
+    <!-- Config page section card: narrower than the old full-width sections,
+         larger corner radius and a hairline outline. The cards are collapsed by
+         default and expand with the AutoTransition in LimboActivity. -->
+    <style name="Widget.Limbo.ConfigCard" parent="">
+        <item name="cardBackgroundColor">@color/m3_surface_container</item>
+        <item name="cardCornerRadius">@dimen/config_card_corner_radius</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">@dimen/config_card_stroke_width</item>
+        <item name="strokeColor">@color/m3_outline_variant</item>
+    </style>
+
+    <!-- AndroidX Preference has no Material 3 overlay, so provide the M3 row styles here. -->
+    <style name="ThemeOverlay.Limbo.Preference" parent="PreferenceThemeOverlay">
+        <item name="preferenceStyle">@style/Preference.Limbo</item>
+        <item name="dialogPreferenceStyle">@style/Preference.Limbo.Dialog</item>
+        <item name="dropdownPreferenceStyle">@style/Preference.Limbo.DropDown</item>
+        <item name="preferenceCategoryStyle">@style/Preference.Limbo.Category</item>
+        <item name="preferenceFragmentCompatStyle">@style/PreferenceFragment.Limbo</item>
+        <item name="preferenceCategoryTitleTextAppearance">@style/TextAppearance.Material3.TitleSmall</item>
+        <item name="preferenceCategoryTitleTextColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="Preference.Limbo" parent="Preference.Material">
+        <item name="android:layout">@layout/preference_m3</item>
+        <item name="allowDividerAbove">false</item>
+        <item name="allowDividerBelow">false</item>
+        <item name="singleLineTitle">false</item>
+        <item name="iconSpaceReserved">false</item>
+    </style>
+
+    <style name="Preference.Limbo.Dialog" parent="Preference.DialogPreference.Material">
+        <item name="android:layout">@layout/preference_m3</item>
+        <item name="allowDividerAbove">false</item>
+        <item name="allowDividerBelow">false</item>
+        <item name="singleLineTitle">false</item>
+        <item name="iconSpaceReserved">false</item>
+    </style>
+
+    <style name="Preference.Limbo.Category" parent="Preference.Category.Material">
+        <item name="android:layout">@layout/preference_category_m3</item>
+        <item name="android:selectable">false</item>
+        <item name="android:shouldDisableView">false</item>
+        <item name="allowDividerAbove">false</item>
+        <item name="allowDividerBelow">false</item>
+        <item name="iconSpaceReserved">false</item>
+    </style>
+
+    <style name="Preference.Limbo.DropDown" parent="Preference.DropDown.Material">
+        <item name="android:layout">@layout/preference_exposed_row_m3</item>
+        <item name="allowDividerAbove">false</item>
+        <item name="allowDividerBelow">false</item>
+        <item name="iconSpaceReserved">false</item>
+    </style>
+
+    <style name="PreferenceFragment.Limbo" parent="PreferenceFragment.Material">
+        <item name="android:divider">@null</item>
+    </style>
+
+    <style name="Transparent" parent="@android:style/Theme.Dialog"></style>
+
+    <style name="leftEllipsisSpinnerDropDownItem" parent="@android:style/Widget.DropDownItem.Spinner">
+        <item name="android:ellipsize">start</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <style name="leftEllipsisSimpleSpinnerItem" parent="@android:style/Widget.TextView.SpinnerItem">
+        <item name="android:ellipsize">start</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <!-- M3 exposed dropdown popup motion. PopupWindow reads
+         android:popupAnimationStyle from the autoCompleteTextViewStyle, so the
+         widget style below is what gives the dropdown its window animation. -->
+    <style name="Animation.Limbo.Dropdown" parent="@android:style/Animation">
+        <item name="android:windowEnterAnimation">@anim/m3_dropdown_popup_in</item>
+        <item name="android:windowExitAnimation">@anim/m3_dropdown_popup_out</item>
+    </style>
+
+    <style name="Widget.Limbo.AutoCompleteTextView" parent="Widget.Material3.AutoCompleteTextView.OutlinedBox">
+        <item name="android:popupAnimationStyle">@style/Animation.Limbo.Dropdown</item>
+    </style>
+
+    <style name="ThemeOverlay.Limbo.AutoCompleteTextView" parent="ThemeOverlay.Material3.AutoCompleteTextView.OutlinedBox">
+        <item name="autoCompleteTextViewStyle">@style/Widget.Limbo.AutoCompleteTextView</item>
+    </style>
+
+</resources>

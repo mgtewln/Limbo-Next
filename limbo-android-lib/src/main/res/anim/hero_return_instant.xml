@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Window transition used when the config page is closed by a hero return
+  flight (see LimboActivity.finish()).
+
+  The hero flight itself is played by HomeActivity with overlay copies in the
+  list's window, so the window close/enter transition has to be a no-op:
+  the M3 close animates the whole window (the page below scales from 0.92),
+  which would scale the flying hero and shift the row it is aiming at.
+
+  Kept at 1ms (instead of 0) so the system still treats it as a valid
+  transition override rather than falling back to a default animation.
+-->
+<alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="1"
+    android:fromAlpha="1.0"
+    android:toAlpha="1.0" />

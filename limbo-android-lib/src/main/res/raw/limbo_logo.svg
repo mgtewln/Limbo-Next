@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 108 108">
+  <!-- 单色 Material 风格：保持原黑轮廓（圆角显示器框 + M 折线 + 支架三角），圆角描边 -->
+  <g fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 显示器边框 -->
+    <path d="M30,24 H78 A12,12 0 0 1 90,36 V64 A12,12 0 0 1 78,76 H30 A12,12 0 0 1 18,64 V36 A12,12 0 0 1 30,24 Z" stroke-width="6"/>
+    <!-- M 折线：两端与上下边框干净相接 -->
+    <path d="M32,76 L47,24 L61,76 L76,24" stroke-width="6"/>
+    <!-- 支架三角：底边贴在边框底线上 -->
+    <path d="M48,91 H60 L54,76 Z" stroke-width="5"/>
+  </g>
+</svg>

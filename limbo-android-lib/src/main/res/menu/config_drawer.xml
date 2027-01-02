@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="none">
+        <item
+            android:id="@+id/nav_config_settings"
+            android:icon="@drawable/settings"
+            android:title="@string/Settings" />
+        <item
+            android:id="@+id/nav_config_delete"
+            android:icon="@drawable/delete"
+            android:title="@string/DeleteVM" />
+        <item
+            android:id="@+id/nav_config_export"
+            android:icon="@drawable/exportvms"
+            android:title="@string/ExportMachines" />
+        <item
+            android:id="@+id/nav_config_viewlog"
+            android:icon="@android:drawable/ic_menu_view"
+            android:title="@string/ViewLog" />
+    </group>
+</menu>

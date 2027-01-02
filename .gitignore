@@ -33,3 +33,14 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# App-only repository: do not add native code or binary assets
+*.so
+*.a
+*.fd
+*.qcow2
+*.img
+jniLibs/
+**/src/main/jni/
+**/src/main/jniLibs/
+**/src/main/assets/
