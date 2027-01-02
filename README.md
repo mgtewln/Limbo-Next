@@ -29,6 +29,4 @@ To Develop App
 
 5.Mesa GPU（Aderon/Mail）GPU Can use direx3D accel in this app
 
-6.Thinking
-
-## End（Thinking）
+6.Arch Avaliable: x86_64,arm64
